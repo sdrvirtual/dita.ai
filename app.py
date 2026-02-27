@@ -529,7 +529,21 @@ def main() -> None:
         "--device",
         help="Keyboard device path (overrides INPUT_DEVICE)",
     )
+    parser.add_argument(
+        "--skip-check",
+        action="store_true",
+        help="Pula verificacao de pre-requisitos",
+    )
     args = parser.parse_args()
+
+    if not args.skip_check:
+        from check import run_all_checks
+
+        if not run_all_checks():
+            print()
+            print("Use --skip-check para ignorar (por sua conta e risco).")
+            return
+        print()
 
     print("[IDLE] Hold Ctrl+Alt+Shift to talk")
     print("[IDLE] Ctrl+Alt+Esc to stop")
